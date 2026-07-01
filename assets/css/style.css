@@ -1,0 +1,1049 @@
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  /* Trừ chiều cao nav (sticky, 64px, chiếm chỗ thật trong flow) để khối
+     hero vừa khít viewport đầu tiên — nội dung nhờ vậy nằm chính giữa màn
+     hình thay vì bị đẩy lên cao do .hero__stage cao hơn vùng nhìn thấy. */
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+}
+
+/* .hero__stage: khối chứa toàn bộ hero — vừa là .reveal-group (để main.js
+   gán stagger) vừa là mốc position:relative cho 8 icon mạng xã hội
+   (.social-orb) đặt position:absolute quanh nó. */
+.hero__stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__center {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* Khoảng cách đều nhau giữa logo → tiêu đề → mô tả → nút, thay cho các
+     margin-top lệch nhau (24px/64px) trước đây khiến cụm logo-tiêu đề
+     trông rời rạc. Đổi 1 giá trị này là khoảng cách giữa MỌI phần tử con
+     đều thay đổi theo. */
+  gap: var(--space-md);
+  max-width: 680px;
+}
+
+.hero__title {
+  /* clamp() để chữ tự co theo chiều rộng màn hình; white-space:nowrap giữ
+     tiêu đề trên 1 hàng ở tablet/desktop — bỏ nowrap ở mobile (xem media
+     query @max-width:680px dưới cùng) để chữ được xuống dòng tự nhiên.
+     KHÔNG đặt max-width:100% (capped theo .hero__center 680px) ở đây: một
+     khi font-size chạm trần clamp() (3.75rem, xảy ra ở MỌI viewport desktop
+     ≥ ~1150px, không riêng màn rộng) thì chữ "Chắp cánh thương hiệu Việt"
+     không xuống dòng dài hơn 680px (~770px) — bị ép gọn vào khung 680px
+     khiến chữ tràn lệch hẳn sang phải (chỉ tràn 1 bên, không tràn đều 2
+     bên dù text-align:center) và trông như lệch tâm so với logo/nút phía
+     trên/dưới. Để trống max-width: flex item tự co theo đúng chiều rộng
+     nội dung, nhờ align-items:center của .hero__center mà vẫn được canh
+     giữa chính xác (kể cả khi rộng hơn 680px) — không còn lệch. */
+  font-size: clamp(1.75rem, 5.2vw, 3.75rem);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  white-space: nowrap;
+}
+
+.hero__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hero__visual {
+  /* Width/height cố định = đúng đường kính khối glow mong muốn (không để
+     auto): vì .hero__gradient là absolute (không góp vào kích thước cha),
+     nếu để auto, .hero__visual sẽ co theo logo — phần tử in-flow duy nhất
+     bên trong — kéo theo glow bị bóp hẹp/biến dạng. Đặt cứng ở đây vừa
+     tránh bug đó, vừa loại bỏ khoảng trống thừa phía trên/dưới logo (kích
+     thước box luôn khớp đúng glow, không còn dôi ra so với nội dung). */
+  position: relative;
+  width: 300px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  /* "Ken Burns" tinh giản cho hero không có ảnh nền: cả khối gradient + logo
+     phồng to/nhỏ rất chậm, tạo cảm giác sống động mà không gây chú ý.
+     Con trỏ vẫn điều khiển .hero__gradient/.hero__logo riêng (xem main.js)
+     nên animation đặt ở phần tử cha để không xung đột transform. */
+  animation: heroBreathe 18s var(--ease-premium) infinite;
+  transform-origin: center;
+}
+
+@keyframes heroBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+.hero__gradient {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: var(--gradient-accent);
+  filter: blur(10px);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.hero__logo {
+  /* Logo phóng to làm điểm nhấn trung tâm — đường kính glow phía trên
+     (.hero__gradient) luôn set lớn hơn width logo ở mỗi breakpoint một
+     khoảng vừa đủ để "lộ" viền glow quanh logo, không kéo dài/dư thừa. */
+  position: relative;
+  width: 220px;
+  height: auto;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .hero__visual {
+    width: 380px;
+    min-height: 380px;
+  }
+  .hero__gradient {
+    width: 380px;
+    height: 380px;
+  }
+  .hero__logo {
+    width: 280px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero__visual {
+    width: 460px;
+    min-height: 460px;
+  }
+  .hero__gradient {
+    width: 460px;
+    height: 460px;
+  }
+  .hero__logo {
+    width: 360px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero__title {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: calc(100vh - 64px);
+    padding-top: var(--space-lg);
+  }
+  .hero__stage {
+    min-height: 560px;
+  }
+  .hero__actions {
+    flex-direction: column;
+  }
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
+
+/* Viewport thấp (cửa sổ trình duyệt lùn — laptop màn nhỏ, nhiều toolbar,
+   v.v.): thu nhỏ glow/logo + giảm khoảng cách để toàn bộ cột nội dung + 2
+   icon dưới cùng vẫn lọt trong 1 màn hình, không bị cắt/phải cuộn mới
+   thấy. Đặt SAU các @media (min-width...) ở trên để thắng được chúng khi
+   cả 2 điều kiện cùng đúng (màn rộng nhưng thấp). */
+@media (max-height: 760px) {
+  .hero {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+  /* .hero__stage vẫn giữ min-height:640px ở rule gốc (đủ chỗ rải icon trên
+     màn cao) — phải hạ xuống ở đây nữa, nếu không nó một mình buộc .hero
+     cao hơn nội dung thật cần, vô hiệu hoá phần thu gọn phía trên. */
+  .hero__stage {
+    min-height: 480px;
+  }
+  .hero__center {
+    gap: var(--space-sm);
+  }
+  .hero__visual {
+    width: 280px;
+    min-height: 280px;
+  }
+  .hero__gradient {
+    width: 280px;
+    height: 280px;
+  }
+  .hero__logo {
+    width: 220px;
+  }
+}
+
+/* ---------- Social orbs (icon mạng xã hội bay quanh hero) ----------
+   ĐỔI VỊ TRÍ: sửa --top/--left/--right của từng .social-orb--<tên> dưới
+   đây (đơn vị %, tính theo .hero__stage). Chỉ cần 1 trong 2: --left HOẶC
+   --right cho mỗi icon (đặt cái còn lại là "auto" nếu cần ghi đè ở
+   breakpoint khác, không khai báo cả 2 cùng lúc).
+   ĐỔI GÓC NGHIÊNG: sửa --tilt (deg).
+   ĐỔI TỐC ĐỘ BAY: sửa animation-duration trong @keyframes phía dưới, hoặc
+   override "animation" riêng cho .social-orb__float ở mỗi class.
+   THÊM/BỚT ICON: thêm/xoá 1 thẻ <a class="social-orb social-orb--xxx reveal">
+   trong index.html (xem cấu trúc icon hiện có) + 1 khối vị trí tương ứng
+   ở đây. */
+.social-orb {
+  position: absolute;
+  top: var(--top, auto);
+  left: var(--left, auto);
+  right: var(--right, auto);
+  z-index: 2;
+  /* Góc nghiêng (--tilt) đặt cố định ở transform riêng để không bị
+     transform translateY của .reveal (hiệu ứng xuất hiện khi tải trang)
+     ghi đè mất — xem 2 rule .social-orb.reveal* ngay dưới. */
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.social-orb.reveal {
+  transform: translateY(var(--reveal-distance)) rotate(var(--tilt, 0deg));
+}
+
+.social-orb.reveal.is-visible {
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.social-orb__float {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition: border-color var(--duration-hover) var(--ease-premium), color var(--duration-hover) var(--ease-premium);
+  /* Bay nhẹ lên xuống, lệch nhịp qua --delay khai báo riêng từng icon */
+  animation: socialFloat 6s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.social-orb:hover .social-orb__float {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+@keyframes socialFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.social-orb__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+/* Desktop (≥1100px): 8 icon rải quanh tâm, gom lỏng theo 6 vùng (trên-trái
+   x2, trên-phải x2, 2 bên trái/phải, dưới-trái, dưới-phải) để vẫn bám sát
+   yêu cầu bố cục nhưng không xếp thẳng hàng. Luôn còn ≥6-7% lề an toàn
+   tính theo .hero__stage để chip không chạm/tràn mép màn hình — đã kiểm
+   tra bằng screenshot ở 1920/1440/1280/1100px. */
+.social-orb--facebook {
+  --top: 5%;
+  --left: 7%;
+  --tilt: -6deg;
+  --delay: 0s;
+}
+
+.social-orb--linkedin {
+  --top: 17%;
+  --left: 20%;
+  --tilt: -4deg;
+  --delay: 0.6s;
+}
+
+.social-orb--youtube {
+  --top: 5%;
+  --right: 7%;
+  --tilt: 6deg;
+  --delay: 1.2s;
+}
+
+.social-orb--discord {
+  --top: 17%;
+  --right: 20%;
+  --tilt: 5deg;
+  --delay: 1.8s;
+}
+
+.social-orb--instagram {
+  --top: 48%;
+  --left: 3%;
+  --tilt: -7deg;
+  --delay: 2.4s;
+}
+
+.social-orb--tiktok {
+  --top: 44%;
+  --right: 2%;
+  --tilt: 7deg;
+  --delay: 3s;
+}
+
+.social-orb--telegram {
+  --top: 82%;
+  --left: 10%;
+  --tilt: 5deg;
+  --delay: 3.6s;
+}
+
+.social-orb--x {
+  --top: 80%;
+  --right: 11%;
+  --tilt: -5deg;
+  --delay: 4.2s;
+}
+
+/* Tablet (768–1099px): kéo icon vào gần tâm hơn để không tràn ra ngoài
+   stage hẹp hơn; cụm "x2" ở trên thu lại gần icon chính để đỡ chật. */
+@media (max-width: 1099px) {
+  .social-orb--facebook {
+    --left: 2%;
+  }
+  .social-orb--linkedin {
+    --top: 22%;
+    --left: 14%;
+  }
+  .social-orb--youtube {
+    --right: 1%;
+  }
+  .social-orb--discord {
+    --top: 22%;
+    --right: 14%;
+  }
+  .social-orb--telegram {
+    --left: 3%;
+  }
+  .social-orb--x {
+    --right: 3%;
+  }
+}
+
+/* Mobile (≤767px): thu nhỏ thành chấm tròn chỉ-icon (bỏ chữ) và dồn thành
+   2 cụm 4-icon gọn ở trên/dưới khối chữ trung tâm. Dành riêng khoảng đệm
+   cố định (padding-top/bottom) ở .hero__stage làm "vùng cho icon" rồi neo
+   icon bằng top/bottom tính theo px (không dùng %) — nhờ vậy vị trí icon
+   không phụ thuộc tổng chiều cao nội dung (tiêu đề 1-2 dòng, nút bấm xếp
+   dọc...), luôn nằm ngoài vùng chữ & nút, không bị đè lên hay tràn mép. */
+@media (max-width: 767px) {
+  .hero__stage {
+    min-height: 0;
+    padding: 72px 0 64px;
+  }
+  .social-orb__label {
+    display: none;
+  }
+  .social-orb__float {
+    padding: 9px;
+    border-radius: 50%;
+  }
+  /* Cụm trên — 4 icon, chỉ set top, bottom giữ giá trị mặc định (auto) */
+  .social-orb--facebook {
+    top: 14px;
+    --left: 4%;
+    --right: auto;
+  }
+  .social-orb--linkedin {
+    top: 14px;
+    --left: 28%;
+    --right: auto;
+  }
+  .social-orb--discord {
+    top: 14px;
+    --left: 52%;
+    --right: auto;
+  }
+  .social-orb--youtube {
+    top: 14px;
+    --left: 76%;
+    --right: auto;
+  }
+  /* Cụm dưới — 4 icon. Phải đặt top:auto để hủy giá trị --top (%) cấu
+     hình cho desktop ở trên, nếu không "top" sẽ thắng "bottom" (vì
+     height:auto). */
+  .social-orb--instagram {
+    top: auto;
+    bottom: 10px;
+    --left: 4%;
+    --right: auto;
+  }
+  .social-orb--tiktok {
+    top: auto;
+    bottom: 10px;
+    --left: 28%;
+    --right: auto;
+  }
+  .social-orb--telegram {
+    top: auto;
+    bottom: 10px;
+    --left: 52%;
+    --right: auto;
+  }
+  .social-orb--x {
+    top: auto;
+    bottom: 10px;
+    --left: 76%;
+    --right: auto;
+  }
+}
+
+/* ================= PARTNERS / LOGO STRIP ================= */
+.logo-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ================= SECTION HEAD ================= */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.section-head h2 {
+  font-size: var(--fs-h1);
+}
+
+.section-head p {
+  max-width: 46ch;
+  font-size: var(--fs-body-lg);
+}
+
+/* Biến thể căn giữa — dùng cho khu vực Dịch vụ (nhãn + tiêu đề ở giữa, trên
+   cùng) thay vì kiểu label+title nằm cạnh đoạn mô tả như section-head gốc. */
+.section-head--center {
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-2xl);
+}
+
+.section-head--center h2 {
+  max-width: 32ch;
+}
+
+.services-overview,
+.showcase,
+.about {
+  padding: var(--space-3xl) 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* ================= TIMELINE DỊCH VỤ (so le trái-phải) =================
+   ĐỔI TIÊU ĐỀ KHU VỰC: sửa nội dung <span class="label"> và <h2> trong
+   .section-head--center ở index.html.
+   SỬA NỘI DUNG TỪNG DỊCH VỤ: mỗi dịch vụ là 1 <article class="timeline__item
+   timeline__item--left|--right reveal"> trong index.html — sửa số thứ tự
+   (.timeline__number), tiêu đề (.timeline__title), câu dẫn (.timeline__lead)
+   và mô tả (.timeline__desc) ngay trong đó.
+   BẬT/TẮT ANIMATION TRƯỢT VÀO: animation trượt trái/phải dùng chung cơ chế
+   .reveal + .reveal-group có sẵn (xem main.js) — muốn tắt hẳn, xoá class
+   "reveal" khỏi từng .timeline__item (giữ "reveal-group" ở .timeline để
+   không ảnh hưởng phần khác). prefers-reduced-motion đã tự tắt animation
+   toàn site (base.css), không cần đụng gì thêm. */
+.timeline {
+  position: relative;
+}
+
+/* Trục dọc giữa */
+.timeline__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--color-border);
+  transform: translateX(-50%);
+}
+
+.timeline__item {
+  position: relative;
+  width: 50%;
+  margin-bottom: var(--space-xl);
+}
+
+.timeline__item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline__item--left {
+  left: 0;
+  padding-right: var(--space-xl);
+  text-align: right;
+}
+
+.timeline__item--right {
+  left: 50%;
+  padding-left: var(--space-xl);
+  text-align: left;
+}
+
+/* Chấm mốc trên trục — mặc định mờ/xám, "sáng" lên (đổi màu + nổ glow +
+   pulse) ngay khi .timeline__item chứa nó được .reveal kích hoạt is-visible,
+   tức đồng bộ với lúc thẻ tương ứng hiện ra khi cuộn tới. */
+.timeline__dot {
+  position: absolute;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+  z-index: 2;
+  transition: background-color 320ms var(--ease-premium);
+}
+
+.timeline__item--left .timeline__dot {
+  right: -7px;
+}
+
+.timeline__item--right .timeline__dot {
+  left: -7px;
+}
+
+.timeline__item.is-visible .timeline__dot {
+  background: var(--color-accent-dot);
+  /* 2 lớp: viền mờ sát chấm + glow lan rộng mờ dần — giữ nguyên ở trạng
+     thái tĩnh này khi reduced-motion tắt animation pulse phía dưới. */
+  box-shadow: 0 0 0 4px rgba(var(--color-accent-dot-rgb), 0.18), 0 0 16px 4px rgba(var(--color-accent-dot-rgb), 0.35);
+  animation: dotPulse 2.4s ease-in-out infinite;
+  animation-delay: var(--dot-delay, 0s);
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(var(--color-accent-dot-rgb), 0.18), 0 0 16px 4px rgba(var(--color-accent-dot-rgb), 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(var(--color-accent-dot-rgb), 0.25), 0 0 28px 10px rgba(var(--color-accent-dot-rgb), 0.5);
+  }
+}
+
+.timeline__card {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 460px;
+  overflow: hidden;
+  padding: var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  text-align: left;
+  transition: transform var(--duration-hover) var(--ease-premium), border-color var(--duration-hover) var(--ease-premium),
+    background-color var(--duration-hover) var(--ease-premium);
+}
+
+.timeline__item:hover .timeline__card {
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-alt);
+}
+
+/* Số thứ tự khổng lồ, mờ, làm nền trang trí — bám mép NGOÀI của thẻ (mép xa
+   trục: trái cho thẻ bên trái, phải cho thẻ bên phải). */
+.timeline__number {
+  position: absolute;
+  top: -0.18em;
+  font-family: var(--font-mono);
+  font-size: clamp(4.5rem, 9vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text);
+  opacity: 0.05;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.timeline__item--left .timeline__number {
+  left: var(--space-md);
+}
+
+.timeline__item--right .timeline__number {
+  right: var(--space-md);
+}
+
+.timeline__title,
+.timeline__lead,
+.timeline__desc {
+  position: relative;
+  z-index: 1;
+}
+
+.timeline__title {
+  font-size: var(--fs-h3);
+  margin-bottom: 10px;
+}
+
+.timeline__lead {
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.timeline__desc {
+  font-size: var(--fs-small);
+  color: var(--color-text-secondary);
+}
+
+/* Trượt vào theo hướng riêng (trái/phải) — override transform của .reveal
+   gốc (translateY) vì 2 class cộng lại có độ ưu tiên cao hơn .reveal đơn,
+   thắng bất kể thứ tự file. Stagger (--reveal-delay) vẫn do main.js gán
+   tự động như mọi .reveal-group khác trong site, không cần code riêng. */
+.timeline__item--left.reveal {
+  transform: translateX(-40px);
+}
+
+.timeline__item--right.reveal {
+  transform: translateX(40px);
+}
+
+.timeline__item--left.reveal.is-visible,
+.timeline__item--right.reveal.is-visible {
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .timeline__line {
+    left: 18px;
+  }
+
+  .timeline__item,
+  .timeline__item--left,
+  .timeline__item--right {
+    left: 0;
+    width: auto;
+    margin-left: 40px;
+    padding: 0;
+    text-align: left;
+  }
+
+  .timeline__item--left .timeline__dot,
+  .timeline__item--right .timeline__dot {
+    left: -32px;
+    right: auto;
+  }
+
+  .timeline__card {
+    max-width: none;
+  }
+
+  .timeline__item--left .timeline__number,
+  .timeline__item--right .timeline__number {
+    left: auto;
+    right: var(--space-sm);
+    font-size: clamp(3.5rem, 18vw, 5rem);
+  }
+}
+
+/* ================= SHOWCASE / GALLERY =================
+   Phần "Lĩnh vực đồng hành" (feature sections + showcase grid F&B/Bất
+   động sản/Logistics) đã được gỡ khỏi trang — section #du-an giờ chỉ còn
+   .gallery (thành phẩm thực tế) bên dưới.
+   .gallery KHÔNG còn margin-top/padding-top/border-top riêng: trước đây
+   3 giá trị này dùng để tách .gallery ra khỏi nội dung "Lĩnh vực đồng
+   hành" nằm PHÍA TRÊN nó trong cùng section — nay .gallery là nội dung
+   đầu tiên (và duy nhất) của section .showcase, nên padding-top 140px +
+   border-top của chính .showcase (rule chung với .services-overview/.about
+   ngay trên) đã đủ tạo khoảng cách với section trước, thêm 3 giá trị này
+   vào sẽ bị CỘNG DỒN (140px + 96px + 64px ≈ 300px) gây khoảng trắng rất
+   lớn — đây chính là nguyên nhân khoảng trống giữa "Dịch vụ" và "Thành
+   phẩm thực tế". Nếu sau này muốn .gallery cách xa hơn nội dung phía trên
+   trong CÙNG section (ví dụ thêm lại nội dung khác trước nó), hãy thêm lại
+   margin-top ở đây — đừng đụng tới padding-top/border-top của .showcase. */
+
+.gallery__label {
+  margin-bottom: var(--space-md);
+}
+
+/* Mosaic: lưới ô vuông đồng nhất, tự giãn số cột theo chiều rộng — chứa
+   được bao nhiêu ảnh cũng được, chỉ cần thêm/xoá .mosaic__item trong
+   index.html, không phải sửa CSS (khác bản cũ vốn cố định đúng 3 ô). */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  /* Mép dưới mờ dần tan vào nền trắng (kiểu gtrader) thay vì cắt ngang đột
+     ngột. ĐỔI ĐỘ CAO VÙNG MỜ: tăng/giảm --gallery-fade-start — phần trên
+     mốc này giữ rõ 100%, phần dưới (đến 100%) mờ dần về trong suốt, để lộ
+     nền trắng phía sau. % tính theo TOÀN BỘ chiều cao lưới (mọi hàng hiện
+     có ở breakpoint đó), không phải số hàng cố định — giảm mốc (ví dụ 45%)
+     nếu muốn vùng mờ cao hơn/rõ hơn, tăng (ví dụ 65%) nếu muốn vùng mờ thấp
+     hơn/kín hơn. Dùng mask-image (làm trong suốt) thay vì phủ gradient
+     trắng đè lên, để hiệu ứng vẫn đúng nếu sau này đổi màu nền trang. */
+  --gallery-fade-start: 55%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 var(--gallery-fade-start), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 var(--gallery-fade-start), transparent 100%);
+}
+
+.mosaic__item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-alt);
+}
+
+.mosaic__item img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-hover) var(--ease-premium);
+}
+
+.mosaic__item:hover img {
+  transform: scale(1.05);
+}
+
+.mosaic__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 16px 12px;
+  font-size: 0.8125rem;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.mosaic__item:hover .mosaic__caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 540px) {
+  .mosaic {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .mosaic {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .mosaic {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ================= ABOUT =================
+   ĐỔI NHÃN/TIÊU ĐỀ/MÔ TẢ: sửa nội dung trong .about__col-text (index.html).
+   SỬA NỘI DUNG Ô HEXAGON: sửa text trong <span> của từng .hexagon.
+   SỬA CON SỐ THỐNG KÊ: sửa data-count-to/data-count-suffix + nhãn trong
+   từng .about__stat.
+   BẬT/TẮT ANIMATION TRƯỢT VÀO: xoá class "reveal" khỏi phần tử tương ứng
+   (giữ "reveal-group" ở phần tử cha để không ảnh hưởng các nhóm khác).
+   prefers-reduced-motion đã được xử lý chung ở base.css. */
+.about__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+}
+
+.about__col-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.about__col-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.about__col-text h2 {
+  max-width: 16ch;
+}
+
+.about__lead {
+  font-size: var(--fs-body-lg);
+  color: var(--color-text);
+}
+
+/* ---------- Honeycomb (cụm hexagon dịch vụ) ---------- */
+.honeycomb {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  max-width: 100%;
+  margin: var(--space-md) auto 0;
+}
+
+.honeycomb__glow {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--color-accent-dot-rgb), 0.16), rgba(var(--color-accent-dot-rgb), 0) 70%);
+  filter: blur(6px);
+  z-index: 0;
+}
+
+.honeycomb__grid {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hexagon "flat-top" — đỉnh nhọn trái/phải, 2 cạnh ngang trên/dưới, để các
+   ô ghép khít kiểu tổ ong khi đặt lệch theo --hx/--hy. */
+.hexagon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  height: 97px;
+  margin: -48.5px 0 0 -56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 10px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  background: var(--color-bg-alt);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  z-index: 1;
+  /* Vị trí (--hx/--hy) đặt trong cùng 1 transform với scale hover, tránh
+     2 rule transform riêng đè lẫn nhau (xem .hexagon:hover ngay dưới). */
+  transform: translate(var(--hx, 0), var(--hy, 0));
+  transition: transform var(--duration-hover) var(--ease-premium), background-color var(--duration-hover) var(--ease-premium),
+    color var(--duration-hover) var(--ease-premium);
+}
+
+.hexagon:hover {
+  transform: translate(var(--hx, 0), var(--hy, 0)) scale(1.1);
+  background: var(--color-bg);
+  color: var(--color-text);
+  z-index: 3;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.25);
+}
+
+.hexagon--center {
+  --hx: 0px;
+  --hy: 0px;
+  z-index: 2;
+  background: var(--color-text);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: var(--ls-tight);
+  text-transform: none;
+}
+
+.hexagon--center:hover {
+  transform: translate(var(--hx, 0), var(--hy, 0)) scale(1.06);
+  background: var(--color-text);
+  color: #fff;
+}
+
+.hexagon--top {
+  --hx: 0px;
+  --hy: -97px;
+}
+
+.hexagon--bottom {
+  --hx: 0px;
+  --hy: 97px;
+}
+
+.hexagon--tl {
+  --hx: -84px;
+  --hy: -48.5px;
+}
+
+.hexagon--tr {
+  --hx: 84px;
+  --hy: -48.5px;
+}
+
+.hexagon--bl {
+  --hx: -84px;
+  --hy: 48.5px;
+}
+
+.hexagon--br {
+  --hx: 84px;
+  --hy: 48.5px;
+}
+
+/* Trượt vào + phóng to dần từ tâm, lệch nhịp theo --reveal-delay (gán tự
+   động bởi main.js cho .reveal-group .honeycomb). Override transform của
+   .reveal gốc (translateY) vì cộng thêm class .hexagon có độ ưu tiên cao
+   hơn, thắng bất kể thứ tự file. */
+.hexagon.reveal {
+  opacity: 0;
+  transform: translate(var(--hx, 0), var(--hy, 0)) scale(0.4);
+}
+
+.hexagon.reveal.is-visible {
+  opacity: 1;
+  transform: translate(var(--hx, 0), var(--hy, 0)) scale(1);
+}
+
+.hexagon.reveal:hover {
+  transform: translate(var(--hx, 0), var(--hy, 0)) scale(1.1);
+}
+
+/* ---------- Thống kê: 3 con số xếp dọc, ngăn bằng gạch mảnh ---------- */
+.about__stats {
+  display: flex;
+  flex-direction: column;
+}
+
+.about__stat {
+  padding: var(--space-lg) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.about__stat:first-child {
+  padding-top: 0;
+}
+
+.about__stat:last-child {
+  border-bottom: none;
+}
+
+.about__stats strong {
+  display: block;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: var(--ls-tight);
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+@media (min-width: 640px) {
+  .about__stats {
+    flex-direction: row;
+  }
+  .about__stat {
+    flex: 1;
+    padding: 0 var(--space-lg);
+    border-bottom: none;
+    border-left: var(--border-width) solid var(--color-border);
+  }
+  .about__stat:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .about__inner {
+    grid-template-columns: 1fr 0.7fr;
+    align-items: center;
+  }
+  .about__stats {
+    flex-direction: column;
+  }
+  .about__stat {
+    padding: var(--space-lg) 0;
+    border-left: none;
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .about__stat:first-child {
+    padding-top: 0;
+    border-left: none;
+  }
+  .about__stat:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .honeycomb {
+    width: 260px;
+    height: 260px;
+  }
+  .hexagon {
+    width: 92px;
+    height: 80px;
+    margin: -40px 0 0 -46px;
+    font-size: 0.625rem;
+  }
+  .hexagon--top {
+    --hy: -80px;
+  }
+  .hexagon--bottom {
+    --hy: 80px;
+  }
+  .hexagon--tl,
+  .hexagon--bl {
+    --hx: -69px;
+  }
+  .hexagon--tr,
+  .hexagon--br {
+    --hx: 69px;
+  }
+  .hexagon--tl,
+  .hexagon--tr {
+    --hy: -40px;
+  }
+  .hexagon--bl,
+  .hexagon--br {
+    --hy: 40px;
+  }
+}

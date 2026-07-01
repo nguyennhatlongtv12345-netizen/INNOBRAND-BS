@@ -1,0 +1,83 @@
+:root {
+  /* Colors */
+  --color-bg: #ffffff;
+  --color-bg-alt: #fafafa;
+  --color-text: #000000;
+  --color-text-secondary: #666666;
+  --color-text-muted: #888888;
+  --color-border: #eaeaea;
+  --color-border-strong: #e0e0e0;
+  --color-btn-bg: #000000;
+  --color-btn-text: #ffffff;
+  --color-link-hover: #000000;
+
+  /* Accent gradient (dùng duy nhất 1 lần ở hero) */
+  --gradient-accent: radial-gradient(
+    circle at center,
+    rgba(255, 90, 150, 0.55) 0%,
+    rgba(150, 90, 255, 0.4) 28%,
+    rgba(70, 140, 255, 0.32) 48%,
+    rgba(80, 220, 180, 0.2) 68%,
+    rgba(255, 255, 255, 0) 82%
+  );
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-hero: clamp(2.75rem, 6.5vw, 6rem);
+  --fs-h1: clamp(2.25rem, 5vw, 4rem);
+  --fs-h2: clamp(1.875rem, 3.2vw, 2.75rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-body-lg: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  --lh-tight: 1.05;
+  --lh-heading: 1.15;
+  --lh-body: 1.6;
+
+  --ls-tight: -0.02em;
+  --ls-label: 0.08em;
+
+  /* Spacing */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+  --space-2xl: 96px;
+  --space-3xl: 140px;
+
+  --container-max: 1320px;
+  --gutter-mobile: 20px;
+  --gutter-desktop: 64px;
+
+  /* Misc */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --border-width: 1px;
+  --transition-fast: 180ms ease;
+  --transition-base: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Animation: nhịp chuyển động chung cho reveal/hover trong toàn site */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-hover: 300ms;
+  --duration-reveal: 700ms;
+  --reveal-distance: 28px;
+  --stagger-step: 110ms;
+
+  /* Marquee (dải ảnh chạy ngang vô tận) — giá trị mặc định, có thể override
+     theo từng .marquee bằng inline style hoặc class riêng. Xem components.css */
+  --marquee-duration: 32s;
+  --marquee-gap: 56px;
+  --marquee-item-h: 36px;
+
+  /* Điểm nhấn màu thứ 2 (ngoài hero) — dùng riêng cho chấm mốc timeline
+     dịch vụ, lấy tông tím-xanh nằm giữa dải --gradient-accent ở trên để
+     không tạo thêm màu mới lạc tông, vẫn giữ tinh thần "đen-trắng + 1 điểm
+     nhấn" của site, chỉ là điểm nhấn này lặp lại ở 1 chỗ thứ 2 theo yêu cầu. */
+  --color-accent-dot: #7c6dff;
+  --color-accent-dot-rgb: 124, 109, 255;
+}

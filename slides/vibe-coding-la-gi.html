@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vibe Coding Là Gì? — Slide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0b12;
+    --bg-alt: #14141f;
+    --text: #f5f5f7;
+    --text-secondary: #9a9aab;
+    --border: #2a2a3a;
+    --accent: #7c6dff;
+    --accent-2: #00d4b5;
+    --gradient-accent: linear-gradient(135deg, var(--accent), var(--accent-2));
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    font-family: "Inter", -apple-system, "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    max-width: calc(100vh * 16 / 9);
+    max-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(124, 109, 255, 0.08);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(16px, 2.2vw, 28px);
+    padding: clamp(40px, 6vw, 96px) clamp(48px, 8vw, 120px);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .slide.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: clamp(11px, 1.1vw, 14px);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+
+  h1.title {
+    font-size: clamp(34px, 5.2vw, 58px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  h2.title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    font-size: clamp(18px, 1.8vw, 24px);
+    color: var(--text-secondary);
+    font-weight: 400;
+    max-width: 70ch;
+  }
+
+  .bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.6vw, 18px);
+    margin-top: clamp(6px, 1vw, 12px);
+  }
+
+  .bullets li {
+    font-size: clamp(18px, 1.9vw, 24px);
+    line-height: 1.4;
+    padding-left: 28px;
+    position: relative;
+    color: var(--text);
+  }
+
+  .bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+  }
+
+  .bullets strong {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* ---- Cover slide ---- */
+  .slide--cover {
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .slide--cover::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60%;
+    height: 140%;
+    background: radial-gradient(circle, rgba(124, 109, 255, 0.28), rgba(0, 212, 181, 0.12) 45%, transparent 75%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  /* ---- Flow steps (slide 5) ---- */
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(10px, 1.4vw, 16px);
+  }
+
+  .flow__step {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(14px, 1.8vw, 22px) clamp(16px, 2vw, 24px);
+    font-size: clamp(16px, 1.7vw, 21px);
+    font-weight: 600;
+    flex: 1 1 auto;
+    min-width: 150px;
+    text-align: center;
+  }
+
+  .flow__arrow {
+    font-size: clamp(18px, 2vw, 26px);
+    color: var(--accent-2);
+    flex: 0 0 auto;
+  }
+
+  /* ---- 3-column compare (slide 4) ---- */
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(12px, 1.6vw, 20px);
+  }
+
+  .compare__card {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: clamp(18px, 2.2vw, 28px);
+  }
+
+  .compare__card--accent {
+    border-color: var(--accent);
+    background: linear-gradient(160deg, rgba(124, 109, 255, 0.14), rgba(0, 212, 181, 0.06));
+  }
+
+  .compare__card h3 {
+    font-size: clamp(16px, 1.7vw, 20px);
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  .compare__card p {
+    font-size: clamp(14px, 1.5vw, 18px);
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  /* ---- two-column nên/cẩn trọng (slide 8) ---- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(20px, 2.4vw, 32px);
+  }
+
+  .two-col__block h3 {
+    font-size: clamp(17px, 1.8vw, 22px);
+    margin-bottom: clamp(10px, 1.2vw, 16px);
+  }
+
+  .two-col__block--good h3 { color: var(--accent-2); }
+  .two-col__block--warn h3 { color: #ff8a8a; }
+
+  /* ---- tool grid (slide 9) ---- */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(10px, 1.4vw, 16px);
+  }
+
+  .tool-chip {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(14px, 1.8vw, 20px);
+    text-align: center;
+    font-size: clamp(15px, 1.6vw, 19px);
+    font-weight: 600;
+  }
+
+  /* ---- CTA closing ---- */
+  .cta-box {
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: clamp(20px, 2.6vw, 32px);
+    background: linear-gradient(160deg, rgba(124, 109, 255, 0.16), rgba(0, 212, 181, 0.06));
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 600;
+    max-width: 70ch;
+  }
+
+  /* ---- Nav controls ---- */
+  .nav {
+    position: fixed;
+    bottom: 22px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    z-index: 10;
+    font-family: "JetBrains Mono", monospace;
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  .nav button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-alt);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 200ms, background-color 200ms;
+  }
+
+  .nav button:hover {
+    border-color: var(--accent);
+    background: #1c1c2c;
+  }
+
+  .nav__progress {
+    min-width: 56px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+  <div class="stage" id="stage">
+
+    <!-- Slide 1: Bìa -->
+    <section class="slide slide--cover active">
+      <span class="label">TALK · VIBE CODING</span>
+      <h1 class="title">Vibe Coding<br />Là Gì?</h1>
+      <p class="subtitle">Lập trình bằng cảm hứng, không phải bằng từng dòng code.</p>
+    </section>
+
+    <!-- Slide 2: Định nghĩa -->
+    <section class="slide">
+      <span class="label">01 — Định nghĩa</span>
+      <h2 class="title">Code bằng lời nói, không phải bằng tay</h2>
+      <ul class="bullets">
+        <li>Mô tả ý tưởng bằng <strong>ngôn ngữ tự nhiên</strong>, để AI sinh code thay bạn.</li>
+        <li>Chấp nhận / chỉnh sửa qua <strong>phản hồi bằng lời</strong> — không đọc kỹ từng dòng code.</li>
+        <li>Thuật ngữ do <strong>Andrej Karpathy</strong> đặt ra (X/Twitter, 02/2025).</li>
+      </ul>
+    </section>
+
+    <!-- Slide 3: Bối cảnh -->
+    <section class="slide">
+      <span class="label">02 — Bối cảnh</span>
+      <h2 class="title">Vì sao xuất hiện đúng lúc này?</h2>
+      <ul class="bullets">
+        <li><strong>LLM code agent</strong> đủ mạnh để tự viết, tự sửa, tự chạy code.</li>
+        <li>Công cụ tiêu biểu: Claude Code, Cursor, GitHub Copilot...</li>
+        <li>Vai trò AI đổi từ <strong>"gợi ý từng dòng"</strong> sang <strong>"nhận hẳn cả task"</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 4: So sánh -->
+    <section class="slide">
+      <span class="label">03 — So sánh</span>
+      <h2 class="title">Vibe coding khác gì?</h2>
+      <div class="compare">
+        <div class="compare__card">
+          <h3>Coding truyền thống</h3>
+          <p>Tự viết, tự hiểu từng dòng code mình tạo ra.</p>
+        </div>
+        <div class="compare__card">
+          <h3>Autocomplete AI</h3>
+          <p>AI gợi ý theo dòng/đoạn, bạn vẫn đọc và kiểm soát.</p>
+        </div>
+        <div class="compare__card compare__card--accent">
+          <h3>Vibe coding</h3>
+          <p>Giao hẳn cho AI, bạn chỉ định hướng bằng "vibe" và phản hồi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Vòng lặp -->
+    <section class="slide">
+      <span class="label">04 — Quy trình</span>
+      <h2 class="title">Vòng lặp Vibe Coding</h2>
+      <div class="flow">
+        <div class="flow__step">Prompt</div>
+        <span class="flow__arrow">→</span>
+        <div class="flow__step">AI sinh code</div>
+        <span class="flow__arrow">→</span>
+        <div class="flow__step">Chạy thử</div>
+        <span class="flow__arrow">→</span>
+        <div class="flow__step">Phản hồi bằng lời</div>
+        <span class="flow__arrow">→</span>
+        <div class="flow__step">Lặp lại</div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Ưu điểm -->
+    <section class="slide">
+      <span class="label">05 — Ưu điểm</span>
+      <h2 class="title">Vì sao developer thích nó</h2>
+      <ul class="bullets">
+        <li><strong>Tốc độ phát triển nhanh</strong> — ý tưởng thành code trong vài phút.</li>
+        <li><strong>Hạ rào cản kỹ thuật</strong> — người không chuyên cũng build được.</li>
+        <li>Lý tưởng cho <strong>prototype, MVP</strong>, thử nghiệm ý tưởng.</li>
+        <li>Giải phóng năng lượng sáng tạo — tập trung vào "cái gì", không phải "viết sao".</li>
+      </ul>
+    </section>
+
+    <!-- Slide 7: Rủi ro -->
+    <section class="slide">
+      <span class="label">06 — Rủi ro</span>
+      <h2 class="title">Cái giá phải trả</h2>
+      <ul class="bullets">
+        <li><strong>Bug ẩn</strong> vì không ai review kỹ từng dòng.</li>
+        <li><strong>Lỗ hổng bảo mật</strong> dễ bị bỏ sót.</li>
+        <li>Khó <strong>maintain, khó scale</strong> khi dự án lớn dần.</li>
+        <li>Code "chạy được" nhưng <strong>không ai thực sự hiểu</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 8: Khi nào dùng -->
+    <section class="slide">
+      <span class="label">07 — Khi nào dùng</span>
+      <h2 class="title">Dùng đúng lúc, đúng việc</h2>
+      <div class="two-col">
+        <div class="two-col__block two-col__block--good">
+          <h3>✓ Nên dùng</h3>
+          <ul class="bullets">
+            <li>Prototype, demo</li>
+            <li>Side project cá nhân</li>
+            <li>Học tập, thử nghiệm ý tưởng</li>
+          </ul>
+        </div>
+        <div class="two-col__block two-col__block--warn">
+          <h3>⚠ Cẩn trọng</h3>
+          <ul class="bullets">
+            <li>Hệ thống production</li>
+            <li>Dữ liệu nhạy cảm</li>
+            <li>Code cần maintain dài hạn</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Công cụ -->
+    <section class="slide">
+      <span class="label">08 — Công cụ</span>
+      <h2 class="title">Công cụ phổ biến</h2>
+      <div class="tool-grid">
+        <div class="tool-chip">Claude Code</div>
+        <div class="tool-chip">Cursor</div>
+        <div class="tool-chip">GitHub Copilot</div>
+        <div class="tool-chip">Replit Agent</div>
+        <div class="tool-chip">v0</div>
+        <div class="tool-chip">Bolt.new</div>
+        <div class="tool-chip">Windsurf</div>
+        <div class="tool-chip">+ nhiều hơn nữa</div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Kết / CTA -->
+    <section class="slide">
+      <span class="label">09 — Kết</span>
+      <h2 class="title">Thử ngay hôm nay</h2>
+      <p class="subtitle">Vibe coding không thay thế developer — nó thay đổi cách developer <strong style="color:#fff">bắt đầu</strong>.</p>
+      <div class="cta-box">Chọn 1 ý tưởng nhỏ → mở Claude Code/Cursor → thử vibe code ngay hôm nay.</div>
+    </section>
+
+  </div>
+</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Slide trước">‹</button>
+  <span class="nav__progress" id="progress">1 / 10</span>
+  <button id="nextBtn" aria-label="Slide sau">›</button>
+</div>
+
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+    var total = slides.length;
+    var current = 0;
+    var progressEl = document.getElementById("progress");
+
+    function render() {
+      slides.forEach(function (s, i) {
+        s.classList.toggle("active", i === current);
+      });
+      progressEl.textContent = (current + 1) + " / " + total;
+    }
+
+    function goTo(i) {
+      current = Math.max(0, Math.min(total - 1, i));
+      render();
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", function () { goTo(current - 1); });
+    document.getElementById("nextBtn").addEventListener("click", function () { goTo(current + 1); });
+
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === " ") { goTo(current + 1); }
+      else if (e.key === "ArrowLeft") { goTo(current - 1); }
+      else if (e.key === "Home") { goTo(0); }
+      else if (e.key === "End") { goTo(total - 1); }
+    });
+
+    /* Mở trực tiếp 1 slide cụ thể qua URL: vd "#5" = slide thứ 5 (hữu ích khi
+       cần liên kết/resume nhanh tới đúng slide). */
+    var hashSlide = parseInt(location.hash.replace("#", ""), 10);
+    if (!isNaN(hashSlide)) { current = hashSlide - 1; }
+
+    render();
+  })();
+</script>
+
+</body>
+</html>
